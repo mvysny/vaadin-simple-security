@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm") version "2.4.20" // for testing only
+    kotlin("jvm") version "2.4.21" // for testing only
     `maven-publish`
     java
     signing
@@ -12,7 +12,7 @@ plugins {
 defaultTasks("clean", "build")
 
 // checks the doc layer: AGENTS.md and design/
-val verifyDesignTripwires by tasks.registering(Exec::class) {
+val verifyDesignTripwires = tasks.register<Exec>("verifyDesignTripwires") {
     commandLine("design/verify_design_tripwires.sh")
 }
 tasks.check { dependsOn(verifyDesignTripwires) }

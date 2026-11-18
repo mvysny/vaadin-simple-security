@@ -2,7 +2,6 @@ package com.github.mvysny.vaadinsimplesecurity.externalauth.google;
 
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
-import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.JsonFactory;
 import com.google.api.client.json.gson.GsonFactory;
@@ -18,9 +17,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import javax.security.auth.login.FailedLoginException;
-import java.io.IOException;
 import java.io.Serializable;
-import java.security.GeneralSecurityException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -40,20 +37,12 @@ public class GoogleSignInButton extends Div {
      * Static field is OK since {@link NetHttpTransport} is thread safe.
      */
     @NotNull
-    private static final NetHttpTransport HTTP_TRANSPORT;
+    private static final NetHttpTransport HTTP_TRANSPORT = new NetHttpTransport();
     /**
      * Static field is OK since {@link JsonFactory} is thread safe.
      */
     @NotNull
     private static final JsonFactory JSON_FACTORY = GsonFactory.getDefaultInstance();
-
-    static {
-        try {
-            HTTP_TRANSPORT = GoogleNetHttpTransport.newTrustedTransport();
-        } catch (GeneralSecurityException | IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     /**
      * Holds the user information.
